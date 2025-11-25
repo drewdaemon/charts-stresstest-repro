@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { Chart, Settings, BarSeries } from "@elastic/charts";
+import { Chart, Settings, BarSeries, Axis } from "@elastic/charts";
 import "@elastic/charts/dist/theme_light.css";
 import { DATASET_1 } from "./data/dataset1";
 import { DATASET_2 } from "./data/dataset2";
@@ -103,12 +103,68 @@ function App() {
         }}
       >
         <Chart>
-          <Settings onRenderChange={handleRenderChange} />
+          <Settings
+            onRenderChange={handleRenderChange}
+            xDomain={{
+              min: 1662548010237,
+              max: 1662548109237,
+              minInterval: 99,
+            }}
+          />
+          <Axis
+            id="x"
+            position="bottom"
+            title="@timestamp per 99 milliseconds"
+            gridLine={{
+              visible: true,
+              strokeWidth: 1,
+            }}
+            hide={false}
+            style={{
+              tickLabel: {
+                visible: true,
+              },
+              tickLine: {
+                visible: true,
+              },
+              axisTitle: {
+                visible: true,
+              },
+            }}
+          />
+          <Axis
+            id="left"
+            groupId="left"
+            position="left"
+            title="Count of records"
+            gridLine={{
+              visible: true,
+            }}
+            hide={false}
+            style={{
+              tickLabel: {
+                visible: true,
+                rotation: 0,
+              },
+              axisTitle: {
+                visible: true,
+              },
+            }}
+            domain={{
+              fit: false,
+              min: NaN,
+              max: NaN,
+              includeDataFromIds: [],
+            }}
+          />
           <BarSeries
             id="bars"
             name={includeNullRows ? "With Null Rows" : "Without Null Rows"}
             data={currentData}
             xAccessor="time"
+            xScaleType="time"
+            yScaleType="linear"
+            timeZone="America/Denver"
             yAccessors={["value"]}
             splitSeriesAccessors={["category"]}
             stackAccessors={["time"]}
