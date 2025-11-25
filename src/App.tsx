@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Chart, Settings, BarSeries } from "@elastic/charts";
 import "@elastic/charts/dist/theme_light.css";
 import { DATASET_1 } from "./data/dataset1";
@@ -12,26 +12,17 @@ function App() {
 
   const currentData = includeNullRows ? DATASET_1 : DATASET_2;
 
-  useEffect(() => {
-    if (isRendering) {
-      startTimeRef.current = performance.now();
+  const handleRenderChange = (isRendered: boolean) => {
+    if (isRendered && isRendering) {
+      const endTime = performance.now();
+      const elapsed = endTime - startTimeRef.current;
+      setRenderTime(elapsed);
+      setIsRendering(false);
     }
-  }, [isRendering]);
-
-  useEffect(() => {
-    if (isRendering) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          const endTime = performance.now();
-          const elapsed = endTime - startTimeRef.current;
-          setRenderTime(elapsed);
-          setIsRendering(false);
-        });
-      });
-    }
-  }, [currentData, isRendering]);
+  };
 
   const handleToggle = () => {
+    startTimeRef.current = performance.now();
     setIsRendering(true);
     setIncludeNullRows((prev) => !prev);
   };
@@ -112,7 +103,7 @@ function App() {
         }}
       >
         <Chart>
-          <Settings />
+          <Settings onRenderChange={handleRenderChange} />
           <BarSeries
             id="bars"
             name={includeNullRows ? "With Null Rows" : "Without Null Rows"}
