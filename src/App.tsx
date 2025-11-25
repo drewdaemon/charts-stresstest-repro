@@ -7,8 +7,8 @@ import { DATASET_2 } from "./data/dataset2";
 function App() {
   const [includeNullRows, setIncludeNullRows] = useState(false);
   const [renderTime, setRenderTime] = useState<number | null>(null);
-  const [isRendering, setIsRendering] = useState(false);
-  const startTimeRef = useRef<number>(0);
+  const [isRendering, setIsRendering] = useState(true);
+  const startTimeRef = useRef<number>(performance.now());
 
   const currentData = includeNullRows ? DATASET_1 : DATASET_2;
 
